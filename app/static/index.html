@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnipLink</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>SnipLink</h1>
+    <div id="account" hidden>
+      <span id="current-user"></span>
+      <button id="logout" class="plain">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" role="status" hidden></p>
+
+    <section id="auth-view" class="card narrow" hidden>
+      <h2>Log in or create an account</h2>
+      <form id="auth-form">
+        <label>Username
+          <input name="username" autocomplete="username" required
+                 pattern="[A-Za-z0-9_]{3,30}" title="3 to 30 letters, numbers or underscores">
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password"
+                 minlength="8" maxlength="128" required>
+          <small>At least 8 characters</small>
+        </label>
+        <div class="actions">
+          <button value="login">Log in</button>
+          <button value="register" class="secondary">Register</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="app-view" hidden>
+      <section class="card">
+        <h2>Shorten a link</h2>
+        <form id="link-form">
+          <label>Long URL
+            <input name="target_url" type="url" placeholder="https://example.com/a/long/page" required>
+          </label>
+          <div class="columns">
+            <label>Custom name (optional)
+              <input name="custom_code" pattern="[A-Za-z0-9_\-]{3,30}"
+                     title="3 to 30 letters, numbers, - or _" placeholder="my-link">
+            </label>
+            <label>Expires (optional)
+              <input name="expires_at" type="datetime-local">
+            </label>
+          </div>
+          <button>Create link</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Your links</h2>
+        <p id="no-links" class="muted">No links yet. Create your first one above.</p>
+        <ul id="links"></ul>
+      </section>
+
+      <section id="stats" class="card" hidden>
+        <h2>Stats for <span id="stats-code"></span></h2>
+        <p><strong id="stats-total"></strong> total clicks</p>
+        <div class="columns">
+          <div><h3>Clicks per day (UTC)</h3><ul id="stats-days" class="bars"></ul></div>
+          <div><h3>Top referrers</h3><ul id="stats-referrers" class="bars"></ul></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
